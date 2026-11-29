@@ -29,7 +29,9 @@ dialog h2{font-size:clamp(23px,5.6vw,29px);line-height:1.13;margin:8px 26px 8px 
 @media(max-width:700px){.stage{height:auto}.instrument{padding:8px}.instrument .actions .plain{flex:1 1 130px}.instrument .reading{font-size:12px}}
 
 .day.available{background:linear-gradient(145deg,#e1c98e,#a9874d);color:#182d24;box-shadow:inset 0 0 0 4px #b69960,inset 0 0 0 5px #ead6a4}.day.available .symbol{color:#243c2f}.day.done{background:#10241d;color:#ddc897;box-shadow:inset 0 0 0 4px #10241d,inset 0 0 0 5px #52634a}.day.pending{border-color:#d6b66e}.day.redeemed{background:#0b1c16;color:#9eaf93}.day.redeemed .symbol{color:#9eaf93}.day .daystate{font:9px system-ui;letter-spacing:0;text-transform:none}.legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 18px;font:12px system-ui;color:#c9bfa5}.swatch{display:inline-block;width:11px;height:11px;margin-right:5px;border:1px solid #82734e}.syncbox{border:1px solid #776546;padding:14px;margin:0 0 18px}.syncbox p{font:13px system-ui;line-height:1.5;margin:6px 0}.syncbox form{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.syncbox input{font:16px system-ui;min-width:0;flex:1 1 160px;padding:10px;background:#10241d;color:#efdfbe;border:1px solid #8e7850}.coupon{background:#e8dcc0;color:#25382b;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(16px,5vw,36px);gap:10px;position:relative;min-height:230px;border:1px solid #a48b56}.coupon:before{content:'';position:absolute;inset:8px;border:1px solid #b39c6c;pointer-events:none}.coupon .eyebrow{font-size:9px;letter-spacing:1.5px;color:#786644}.coupon h3{font-size:clamp(24px,6vw,36px);font-weight:normal;margin:6px 0;line-height:1.15}.coupon .ornament{font-size:30px;color:#977a46}.coupon .couponstatus{border-top:1px solid #ac9568;padding-top:10px;font:12px system-ui;color:#605638}.coupon.final{background:linear-gradient(135deg,#f3e5b9,#c4a16a,#eddfb4)}.stage.couponview{aspect-ratio:auto;background:#e8dcc0}.stage.couponview .secret{position:relative;padding:0;display:block;visibility:visible}.couponbuttons{display:grid;gap:8px;margin-top:12px}.couponbuttons button{letter-spacing:.7px;min-height:44px}.goldbtn{background:#c3a36a;color:#142c28;font-weight:600}.adminrow{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid #536044;padding:12px 0;flex-wrap:wrap}.adminrow .plain{font-size:10px;letter-spacing:.5px;padding:8px}.adminrow small{display:block;color:#b9b097;margin-top:4px}.adminrow strong{font-weight:normal}.adminrow>div:first-child{flex:1 1 180px}#syncstatus{overflow-wrap:anywhere} [hidden]{display:none!important}
-.pinform{display:grid;gap:8px}.pinform input{width:100%;padding:12px;border:1px solid #a48b56;background:#10241d;color:#eadfc1;font:16px system-ui;border-radius:2px}</style>
+.pinform{display:grid;gap:8px}.pinform input{width:100%;padding:12px;border:1px solid #a48b56;background:#10241d;color:#eadfc1;font:16px system-ui;border-radius:2px}
+.calendar-bottom{margin-top:24px;padding-top:16px;border-top:1px solid #776b4d66;text-align:center}.calendar-bottom .legend{justify-content:center;margin:0 0 16px}.utility-links{display:flex;align-items:center;justify-content:center;gap:12px;color:#a89c80}.utility-link{appearance:none;background:none;border:0;box-shadow:none;padding:9px 3px;color:#b7af97;font:12px Georgia,serif;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.utility-link:hover,.utility-link:focus-visible{color:#eadfc1}.calendar-bottom #vibstatus{margin:8px auto 0;max-width:560px;line-height:1.5}
+</style>
 </head>
 <body>
 <header>
@@ -40,17 +42,15 @@ dialog h2{font-size:clamp(23px,5.6vw,29px);line-height:1.13;margin:8px 26px 8px 
   <div class="eyebrow">Scientia · Curiositas · Adventus</div>
 </header>
 <main>
-  <div class="toolbar">
-    <span class="meta" id="count"></span>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="plain" id="vibtest">Rezgésteszt</button>
-      <button class="plain" id="demo">Próba mód: ki</button>
-    </div>
+  <div class="toolbar"><span class="meta" id="count"></span></div>
+  <div class="grid" id="grid"></div>
+  <div class="calendar-bottom">
+    <div class="legend"><span><i class="swatch" style="background:#29443a"></i>Zárolva</span><span><i class="swatch" style="background:#c3a36a"></i>Elérhető</span><span><i class="swatch" style="background:#10241d"></i>Kinyitva</span><span>✓ Beváltva</span></div>
+    <div class="utility-links"><button type="button" class="utility-link" id="demo">Próba mód: ki</button><span aria-hidden="true">·</span><button type="button" class="utility-link" id="vibtest">Rezgésteszt</button></div>
+    <p class="note" id="vibstatus" role="status" hidden></p>
   </div>
-  <p class="note" id="vibstatus" hidden></p>
-  <div class="legend"><span><i class="swatch" style="background:#29443a"></i>Zárolva</span><span><i class="swatch" style="background:#c3a36a"></i>Elérhető</span><span><i class="swatch" style="background:#10241d"></i>Kinyitva</span><span>✓ Beváltva</span></div><div class="grid" id="grid"></div>
 </main>
-<footer>INSTRUMENTA SCIENTIFICA · EST. 2026<br><br>V6.1 · Kizárólag neked.</footer>
+<footer>INSTRUMENTA SCIENTIFICA · EST. 2026<br><br>V6.2 · Kizárólag neked.</footer>
 
 <dialog id="modal">
   <button class="close" id="closebtn" aria-label="Bezárás">×</button>
