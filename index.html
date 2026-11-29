@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cabinet of December · V5.3</title>
+<title>Cabinet of December · V6</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0}body{font-family:Georgia,serif;background:#132822;color:#eadfc1;background-image:radial-gradient(ellipse at top,#27443a,transparent 60%),linear-gradient(#132822,#0d1d19);min-height:100vh}header,main,footer{max-width:980px;margin:auto;padding:22px}header{text-align:center;padding-top:42px}h1{font-size:clamp(40px,8vw,76px);font-weight:normal;letter-spacing:-2px;margin:10px 0 4px}.eyebrow,.meta,button,.note{font:11px system-ui;letter-spacing:2px;text-transform:uppercase}.muted{color:#b7af97}.rule{height:1px;background:linear-gradient(90deg,transparent,#ab8e59,transparent);margin:18px 0 22px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.plain{background:transparent;border:1px solid #87724a;color:#e0c996;padding:10px 12px;cursor:pointer;border-radius:2px}.plain:disabled{opacity:.5}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.day{min-height:118px;border:1px solid #6d654c;background:#19332d;color:#efdfbe;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:10px 4px;cursor:pointer;box-shadow:inset 0 0 0 4px #19332d,inset 0 0 0 5px #4d5642;transition:.2s}.day:hover{background:#2b4439}.day.locked{opacity:.55}.day.done{background:#695b3e}.day b{font-size:34px;font-weight:normal}.day small{font-size:8px;letter-spacing:1px}.day .symbol{font-size:22px;color:#c4a56e}footer{text-align:center;color:#b7af97;font-size:12px;padding-bottom:30px}dialog{width:min(94vw,560px);max-height:94dvh;background:#172e28;color:#e9dec2;border:1px solid #a98d5a;padding:20px;box-shadow:0 30px 90px #0009}dialog::backdrop{background:#07120ecc;backdrop-filter:blur(4px)}.close{float:right;background:none;border:0;color:#e0c896;font-size:24px;cursor:pointer}h2{font-size:29px;font-weight:normal;margin:8px 0}.stage{position:relative;height:380px;border:1px solid #8e7850;background:#e1d4b5;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:inset 0 0 30px #4f392e50}.stage::before{content:'';position:absolute;inset:10px;border:1px solid #9c8d69;pointer-events:none}.secret{position:absolute;inset:0;padding:28px;color:#23332b;font-size:18px;display:grid;place-content:center;text-align:center;z-index:0}.secret strong{display:block;font-size:24px;margin-bottom:10px}.cover{position:absolute;inset:0;z-index:3}.meter{height:4px;background:#364b40;margin:18px 0 8px}.meter i{display:block;height:100%;width:0;background:#c4a66a;transition:width .08s}.status{min-height:18px}.instrument{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:14px;gap:8px}.instrument canvas{width:min(100%,470px);height:auto;aspect-ratio:470/330;max-height:290px;border:1px solid #9c8454;background:#122720}.reading{font:12px system-ui;color:#edd5a0;min-height:18px;text-align:center}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.helper{position:absolute;bottom:10px;left:12px;right:12px;text-align:center;color:#30443a;font:12px system-ui}.doneflash{animation:appear .55s both}@keyframes appear{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 @media(max-width:700px){.grid{grid-template-columns:repeat(4,1fr);gap:8px}.day{min-height:95px}.day b{font-size:27px}.day .symbol{font-size:18px}.stage{height:420px}dialog{padding:16px}header,main,footer{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* V5.3: responsive stage geometry, opaque instruments, readable controls */
+/* V6: responsive stage geometry, opaque instruments, readable controls */
 dialog{box-sizing:border-box;width:min(calc(100vw - 24px),560px);max-height:calc(100dvh - 24px);overflow-y:auto;padding:clamp(14px,3vw,20px);margin:auto}
 dialog h2{font-size:clamp(23px,5.6vw,29px);line-height:1.13;margin:8px 26px 8px 0}
 #instruction{font-size:12px;line-height:1.45;letter-spacing:.6px;text-transform:none;margin:8px 0 14px}
@@ -27,13 +27,15 @@ dialog h2{font-size:clamp(23px,5.6vw,29px);line-height:1.13;margin:8px 26px 8px 
 #feedback:empty{display:none}.meter{margin:12px 0 6px}.status{min-height:0;margin:8px 0}
 .secret{padding:clamp(12px,4vw,28px);font-size:clamp(15px,4vw,18px);overflow:auto}.secret strong{font-size:clamp(19px,5vw,24px)}
 @media(max-width:700px){.stage{height:auto}.instrument{padding:8px}.instrument .actions .plain{flex:1 1 130px}.instrument .reading{font-size:12px}}
-</style>
+
+.day.available{background:linear-gradient(145deg,#e1c98e,#a9874d);color:#182d24;box-shadow:inset 0 0 0 4px #b69960,inset 0 0 0 5px #ead6a4}.day.available .symbol{color:#243c2f}.day.done{background:#10241d;color:#ddc897;box-shadow:inset 0 0 0 4px #10241d,inset 0 0 0 5px #52634a}.day.pending{border-color:#d6b66e}.day.redeemed{background:#0b1c16;color:#9eaf93}.day.redeemed .symbol{color:#9eaf93}.day .daystate{font:9px system-ui;letter-spacing:0;text-transform:none}.legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 18px;font:12px system-ui;color:#c9bfa5}.swatch{display:inline-block;width:11px;height:11px;margin-right:5px;border:1px solid #82734e}.syncbox{border:1px solid #776546;padding:14px;margin:0 0 18px}.syncbox p{font:13px system-ui;line-height:1.5;margin:6px 0}.syncbox form{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.syncbox input{font:16px system-ui;min-width:0;flex:1 1 160px;padding:10px;background:#10241d;color:#efdfbe;border:1px solid #8e7850}.coupon{background:#e8dcc0;color:#25382b;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(16px,5vw,36px);gap:10px;position:relative;min-height:230px;border:1px solid #a48b56}.coupon:before{content:'';position:absolute;inset:8px;border:1px solid #b39c6c;pointer-events:none}.coupon .eyebrow{font-size:9px;letter-spacing:1.5px;color:#786644}.coupon h3{font-size:clamp(24px,6vw,36px);font-weight:normal;margin:6px 0;line-height:1.15}.coupon .ornament{font-size:30px;color:#977a46}.coupon .couponstatus{border-top:1px solid #ac9568;padding-top:10px;font:12px system-ui;color:#605638}.coupon.final{background:linear-gradient(135deg,#f3e5b9,#c4a16a,#eddfb4)}.stage.couponview{aspect-ratio:auto;background:#e8dcc0}.stage.couponview .secret{position:relative;padding:0;display:block;visibility:visible}.couponbuttons{display:grid;gap:8px;margin-top:12px}.couponbuttons button{letter-spacing:.7px;min-height:44px}.goldbtn{background:#c3a36a;color:#142c28;font-weight:600}.adminrow{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid #536044;padding:12px 0;flex-wrap:wrap}.adminrow .plain{font-size:10px;letter-spacing:.5px;padding:8px}.adminrow small{display:block;color:#b9b097;margin-top:4px}.adminrow strong{font-weight:normal}.adminrow>div:first-child{flex:1 1 180px}#syncstatus{overflow-wrap:anywhere} [hidden]{display:none!important}
+.pinform{display:grid;gap:8px}.pinform input{width:100%;padding:12px;border:1px solid #a48b56;background:#10241d;color:#eadfc1;font:16px system-ui;border-radius:2px}</style>
 </head>
 <body>
 <header>
   <div class="eyebrow">A téli tudomány kabinetje · MMXXVI</div>
   <h1>Cabinet of December</h1>
-  <p class="muted">Prémium adventi kabinet fizikai feladatokkal és telefonos szenzorokkal.</p>
+  <p class="muted">Huszonnégy nap. Huszonnégy közös élmény.</p>
   <div class="rule"></div>
   <div class="eyebrow">Scientia · Curiositas · Adventus</div>
 </header>
@@ -46,9 +48,9 @@ dialog h2{font-size:clamp(23px,5.6vw,29px);line-height:1.13;margin:8px 26px 8px 
     </div>
   </div>
   <p class="note" id="vibstatus" hidden></p>
-  <div class="grid" id="grid"></div>
+  <div class="legend"><span><i class="swatch" style="background:#29443a"></i>Zárolva</span><span><i class="swatch" style="background:#c3a36a"></i>Elérhető</span><span><i class="swatch" style="background:#10241d"></i>Kinyitva</span><span>✓ Beváltva</span></div><div class="grid" id="grid"></div>
 </main>
-<footer>INSTRUMENTA SCIENTIFICA · EST. 2026<br><br>V5.3 · Kétkezes zár, erős rázás, spektroszkóp, fejlett iránytű és folyadékszimuláció.</footer>
+<footer>INSTRUMENTA SCIENTIFICA · EST. 2026<br><br>V6.1 · Kizárólag neked.</footer>
 
 <dialog id="modal">
   <button class="close" id="closebtn" aria-label="Bezárás">×</button>
@@ -61,70 +63,60 @@ dialog h2{font-size:clamp(23px,5.6vw,29px);line-height:1.13;margin:8px 26px 8px 
   <div class="meter"><i id="bar"></i></div>
   <div class="meta" id="progress"></div>
   <p class="note status" id="feedback"></p>
-  <button class="plain" id="accessible" hidden>Kisegítő lépés</button>
+  <button class="plain" id="accessible" hidden>Kisegítő lépés</button><div id="couponbuttons" class="couponbuttons" hidden></div>
 </dialog>
 
 <script>
-const facts=[
-['A fény útja','A Napból a Földre érkező fény körülbelül 8 perc 20 másodperc alatt teszi meg az utat.'],
-['A hó geometriája','A hókristályok hatszoros szimmetriája a vízmolekulák kristályszerkezetéből ered.'],
-['Csillagpor','A testünkben található szén és oxigén jelentős része egykori csillagokban keletkezett.'],
-['Abszolút nulla','A 0 kelvin −273,15 °C-nak felel meg.'],
-['A méhek iránytűje','A méhek a polarizált égboltfény mintázatát is használják tájékozódásra.'],
-['Az idő nyúlik','A mozgás és a gravitáció befolyásolja az órák járását.'],
-['A fák évkönyve','Az évgyűrűk információt őrizhetnek a múlt éghajlatáról.'],
-['A mágnes titka','A Föld mágneses terének fő forrása a folyékony külső mag mozgása.'],
-['A hangtalan űr','Vákuumban a hang nem terjed, mert nincs közeg a mechanikai hullám számára.'],
-['A polip elméje','A polip idegsejtjeinek nagy része a karjaiban található.'],
-['A kristályóra','A kvarckristály elektromos gerjesztésre szabályos rezgésbe hozható.'],
-['A Hold távolodik','A Hold évente átlagosan nagyjából 3,8 centiméterrel távolodik a Földtől.'],
-['A szín fizikája','Az ég kék színét főként a rövid hullámhosszú fény erősebb szóródása okozza.'],
-['A DNS könyvtára','Egy emberi haploid genom körülbelül hárommilliárd bázispárt tartalmaz.'],
-['A víz paradoxona','A tiszta víz sűrűsége normál nyomáson körülbelül 4 °C-on maximális.'],
-['A neutrínók','Hatalmas mennyiségű neutrínó halad át rajtunk szinte kölcsönhatás nélkül.'],
-['A villám','A villámcsatorna hőmérséklete rövid időre több tízezer kelvin is lehet.'],
-['A bolygók tánca','A Vénusz tengely körüli sziderikus forgása hosszabb, mint a Nap körüli keringése.'],
-['A kvantumvilág','A részecskék interferenciája a kvantummechanika egyik alapjelensége.'],
-['A tenger mélye','A hidrosztatikai nyomás a mélységgel növekszik.'],
-['Az entrópia','Izolált rendszerben a termodinamikai entrópia nem csökken.'],
-['A téli napforduló','Az északi féltekén ekkor a legrövidebb a nappal.'],
-['Az univerzum fénye','A kozmikus mikrohullámú háttérsugárzás a korai univerzum maradványa.'],
-['A kíváncsiság','A tudomány nem csupán válaszok gyűjteménye, hanem a kérdezés módszere.']
-];
+const rewards=["Séta Etyeken", "20 perc masszírozás", "Közös filmnézés", "Közös jóga", "Séta Budapesten", "Adventi vásár Budapesten", "Kürtőskalácsozás", "Közös kávézás és süteményezés", "Kártyahúzás", "Intenzív közös edzés", "Közös plázázás", "Avatarozás", "Korcsolyázás", "Közös túrázás", "Séta Sopronban", "Közös tánctanulás otthon", "Társasjátékozás", "Közös forró fürdő", "Mézeskalácsház tervezése és bevásárlás", "Mézeskalácssütés, házépítés és díszítés", "Avatarozás", "Gyertyafényes vacsora", "Kártyahúzás", "Közös wellnessnap"];
 
 const types=[
 ['Kétkezes mechanikus zár','Tartsd lenyomva a bal oldali reteszt egyik ujjal, és a másik ujjal forgasd végig a tárcsát mind a három jelzésen.','⚙'],
 ['Sebességfüggő kaparás','Kapard le a fóliát. Gyorsabb mozdulatnál sűrűbb, folyamatosabb rezgést kapsz.','◇'],
 ['Perforált saroktépés','A bal felső saroktól indulva kövesd végig a perforációt a jobb alsó sarokig.','↘'],
-['Inerciális doboz','Nagyon erősen rázd meg a telefont többször, mintha egy dobozban alkatrészek csörögnének.','∿'],
+['Inerciális doboz','Határozottan rázd meg a telefont többször, biztonságosan fogva, mintha egy dobozban alkatrészek csörögnének.','∿'],
 ['Libella','Tartsd közel vízszintesen a telefont nyolc másodpercig.','⊙'],
 ['Gravitációs labirintus','Döntéssel vezesd át a golyót a hat ellenőrzőponton, majd a célba.','⌘'],
 ['Spektroszkóp','Mutass a kamerának három különböző színt ebben a sorrendben: vörös, zöld, kék.','☼'],
 ['Mágneses navigáció','Tartsd a telefont a kijelölt égtájak felé sorban: észak, kelet, délnyugat, végül ismét észak.','N'],
 ['Virtuális folyadék','Öntsd át a folyadékot döntéssel úgy, hogy a jobb oldali lombik 60% körül teljen meg túlfolyás nélkül.','⚗'],
-['Rezonanciazár','Dúdolj 220 Hz körüli hangot két másodpercig. A 175–265 Hz közötti tartomány elfogadott.','♫'],
+['Rezonanciazár','Dúdolj 220 Hz körüli hangot két másodpercig. A 200–245 Hz közötti tartomány elfogadott.','♫'],
 ['Akusztikus kód','Tapsolj háromszor lassú-egyenletes ritmusban.','♪']
 ];
 const order=[0,3,1,9,2,4,5,6,7,8,10,0,1,3,5,6,7,8,2,9,4,10,0,1];
 
-let opened={};try{opened=JSON.parse(localStorage.getItem('cabinet26_v5')||'{}')}catch{}
+// A beváltási kód SHA-256 lenyomata; helyi, nem szerveroldali védelem.
+const PIN_HASH='05b53f128e4baafde81ae677eba91d50550de7c2df2497cc1a8336a2987d7000';
+let records={},demoRecords={},busy=false,view='none';
+try{records=JSON.parse(localStorage.getItem('cabinet26_v6')||'{}')||{}}catch{}
+for(const r of Object.values(records))if(r.status==='pending'){r.status='opened';r.requestedAt=null}
+async function validPin(value){if(!window.crypto?.subtle)throw Error('A jelszó ellenőrzéséhez HTTPS szükséges.');const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value.trim()));return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')===PIN_HASH}
+function states(){return demo?demoRecords:records}
+function state(d){return states()[d]?.status||'closed'}
+function openedDay(d){return state(d)!=='closed'}
+function dateText(t){if(!t)return '';const date=t.toDate?t.toDate():new Date(t);return date.toLocaleString('hu-HU',{timeZone:'Europe/Budapest'})}
+function localSave(next){localStorage.setItem('cabinet26_v6',JSON.stringify(next))}
+function displayStatus(s){return {closed:'Még nem nyitotta ki',opened:'Beváltható',redeemed:'Beváltva'}[s]||'Zárolva'}
+async function change(d,action,pin){if(busy)return false;busy=true;try{const current=states()[d]||{status:'closed'};let n;if(action==='open'&&current.status==='closed')n={day:d,status:'opened',openedAt:Date.now(),redeemedAt:null};else if(action==='approve'&&current.status==='opened'){if(!await validPin(pin||''))throw Error('Helytelen jelszó.');n={...current,status:'redeemed',redeemedAt:Date.now()}}else return false;const next={...states(),[d]:n};if(demo)demoRecords=next;else{localSave(next);records=next}render();return true}catch(e){$('feedback').textContent=e.message;return false}finally{busy=false}}
+
 let demo=false,currentDay=0,progress=0,cover=null,cleanup=()=>{},generation=0,lastStep=-1;
 const $=id=>document.getElementById(id),modal=$('modal'),stage=$('stage');
 let audioCtx=null,lastVib=0;
 
-function unlocked(d){return new Date()>=new Date(2026,11,d)}
-function save(){try{localStorage.setItem('cabinet26_v5',JSON.stringify(opened))}catch{}}
+function unlocked(d){return Date.now()>=Date.UTC(2026,11,d, -1)}
 function vib(pattern,minGap=35){const now=performance.now();if(now-lastVib<minGap)return;lastVib=now;try{navigator.vibrate?.(pattern)}catch{}}
 function ping(freq=220,dur=.05,type='triangle',gain=.03){try{audioCtx??=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state!=='running')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(gain,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch{}}
 function noiseBurst(intensity=.2,dur=.08){try{audioCtx??=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state!=='running')audioCtx.resume();const len=Math.floor(audioCtx.sampleRate*dur),buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*(1-i/len);const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),g=audioCtx.createGain();src.buffer=buf;filter.type='bandpass';filter.frequency.value=850;filter.Q.value=.8;g.gain.value=intensity;src.connect(filter).connect(g).connect(audioCtx.destination);src.start();src.stop(audioCtx.currentTime+dur)}catch{}}
 function update(v){progress=Math.max(0,Math.min(1,v));$('bar').style.width=(progress*100)+'%';$('progress').textContent=Math.round(progress*100)+'%';const s=Math.floor(progress*40);if(s>lastStep){lastStep=s}if(progress>=1)finish()}
-function finish(){if(!cover)return;const c=cover;cover=null;cleanup();c.remove();$('secret').classList.add('doneflash');$('feedback').textContent='A rekesz feltárva.';vib([120,70,140],0);ping(540,.09,'sine',.05);if(!demo||unlocked(currentDay)){opened[currentDay]=true;save();render()}$('accessible').hidden=true}
-function render(){const grid=$('grid');grid.innerHTML='';for(let d=1;d<=24;d++){const type=types[order[d-1]];const b=document.createElement('button');b.className='day'+(opened[d]?' done':!unlocked(d)&&!demo?' locked':'');b.innerHTML=`<small>DEC · ${String(d).padStart(2,'0')}</small><b>${d}</b><span class="symbol">${opened[d]?'✓':type[2]}</span>`;b.onclick=()=>openDay(d);grid.append(b)}$('count').textContent=Object.keys(opened).length+' / 24 felfedezés'}
-$('demo').onclick=()=>{demo=!demo;$('demo').textContent='Próba mód: '+(demo?'be':'ki');render()};
+async function finish(){if(!cover)return;const d=currentDay,token=generation,c=cover;cover=null;cleanup();c.remove();$('accessible').hidden=true;vib([120,70,140],0);ping(540,.09,'sine',.05);if(!openedDay(d)){view='saving';$('secret').textContent='A rekesz feltárva – mentés…';const ok=await change(d,'open');if(token!==generation||!modal.open)return;if(!ok){$('secret').textContent='A feladat sikerült, de a mentés nem. Próbáld újra.';$('couponbuttons').hidden=false;$('couponbuttons').replaceChildren();addButton($('couponbuttons'),'Mentés újrapróbálása',async()=>{if(await change(d,'open'))showCoupon()});return}}if(token===generation&&modal.open)showCoupon()}
+function addButton(parent,label,fn,gold=false){const b=document.createElement('button');b.type='button';b.className='plain'+(gold?' goldbtn':'');b.textContent=label;b.onclick=fn;parent.append(b);return b}
+function showCoupon(){if(!modal.open)return;view='coupon';stage.classList.add('couponview');const d=currentDay,r=states()[d]||{},status=r.status||'closed';$('mech').textContent='Élménykupon';$('instruction').textContent=demo?'Próba mód · nem módosítja az éles kuponokat.':'Ezt a kupont mutasd be Dávidnak.';$('secret').innerHTML='';const card=document.createElement('div');card.className='coupon'+(d===24?' final':'');card.innerHTML='<div class="eyebrow">CABINET · OF · DECEMBER</div><div class="ornament">♡</div><div class="eyebrow">ÉLMÉNYKUPON · Nº '+String(d).padStart(2,'0')+'</div><h3></h3><div class="couponstatus"></div><div class="eyebrow">KIZÁRÓLAG NEKED · 2026</div>';card.querySelector('h3').textContent=rewards[d-1];card.querySelector('.couponstatus').textContent=displayStatus(status)+(status==='redeemed'&&r.redeemedAt?' · '+dateText(r.redeemedAt):'');$('secret').append(card);$('bar').style.width='100%';$('progress').textContent='';$('feedback').textContent=status==='pending'?'Dávid jóváhagyására vár.':status==='redeemed'?'Ez a kupon már felhasználásra került.':'';$('accessible').hidden=true;const buttons=$('couponbuttons');buttons.hidden=false;buttons.replaceChildren();if(status==='opened'){addButton(buttons,'Beváltás Dávidnál most',()=>showPinForm(d),true);addButton(buttons,'Későbbi beváltás',()=>modal.close())}addButton(buttons,'Feladat újrajátszása',()=>openDay(d,true));addButton(buttons,'Vissza a kalendáriumhoz',()=>modal.close())}
+function showPinForm(d){const buttons=$('couponbuttons');buttons.replaceChildren();$('feedback').textContent='Dávid adja meg a beváltási jelszót.';const form=document.createElement('form');form.className='pinform';const input=document.createElement('input');input.type='password';input.inputMode='numeric';input.autocomplete='off';input.placeholder='Beváltási jelszó';input.setAttribute('aria-label','Beváltási jelszó');input.required=true;const submit=document.createElement('button');submit.type='submit';submit.className='plain goldbtn';submit.textContent='Beváltás megerősítése';form.append(input,submit);buttons.append(form);addButton(buttons,'Mégse',showCoupon);const token=generation;form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;const ok=await change(d,'approve',input.value);input.value='';if(token!==generation||!modal.open)return;if(ok){showCoupon();vib([80,70,100],0);ping(540,.1,'sine',.04)}else{submit.disabled=false;input.focus()}};input.focus()}
+function render(){const grid=$('grid');grid.innerHTML='';for(let d=1;d<=24;d++){const type=types[order[d-1]],status=state(d),avail=unlocked(d)||demo,b=document.createElement('button');b.className='day '+(status==='redeemed'?'done redeemed':status==='pending'?'done pending':status==='opened'?'done':avail?'available':'locked');b.innerHTML=`<small>DEC · ${String(d).padStart(2,'0')}</small><b>${d}</b><span class="symbol">${status==='redeemed'?'✓':status==='pending'?'◷':status==='opened'?'◇':avail?type[2]:'⌑'}</span><span class="daystate">${status==='closed'?(avail?'Elérhető':'Zárolva'):status==='opened'?'Kinyitva':status==='pending'?'Függőben':'Beváltva'}</span>`;b.onclick=()=>openDay(d);grid.append(b)}$('count').textContent=Object.values(states()).filter(r=>r.status!=='closed').length+' / 24 felfedezés'}
+$('demo').onclick=()=>{if(demo){demo=false;demoRecords={};$('demo').textContent='Próba mód: ki';render();return}const code=prompt('Dávid jelszava a próba módhoz:');if(code===null)return;validPin(code).then(ok=>{if(!ok){alert('Helytelen jelszó.');return}demo=true;demoRecords={};$('demo').textContent='Próba mód: be';render()}).catch(e=>alert(e.message))};
 $('vibtest').onclick=()=>{const el=$('vibstatus');el.hidden=false;if(!navigator.vibrate){el.textContent='A böngésző nem biztosít rezgés API-t.';return}const ok=navigator.vibrate([250,120,250,120,350]);el.textContent=ok?'Rezgésteszt elküldve. Ha nem érzed, a rendszer- vagy böngészőszintű korlátozás a valószínű.':'A böngésző elutasította a rezgést.'};
-$('closebtn').onclick=()=>modal.close();modal.addEventListener('close',()=>{generation++;cleanup()});
+$('closebtn').onclick=()=>modal.close();modal.addEventListener('close',()=>{generation++;cleanup();cover?.remove();cover=null;view='none';try{navigator.vibrate?.(0)}catch{}});
 
-function openDay(day){generation++;cleanup();currentDay=day;progress=0;lastStep=-1;cover?.remove();cover=null;stage.innerHTML='<div class="secret" id="secret"></div>';const secret=$('secret');secret.classList.remove('doneflash');$('feedback').textContent='';$('accessible').hidden=true;update(0);const typeIndex=order[day-1],type=types[typeIndex];$('serial').textContent='ARCHÍVUM / '+String(day).padStart(2,'0');$('mech').textContent=type[0];$('instruction').textContent=type[1];secret.innerHTML='<strong>'+facts[day-1][0]+'</strong>'+facts[day-1][1];modal.showModal();if(!unlocked(day)&&!demo&&!opened[day]){secret.textContent='Ez a rekesz december '+day+'-án nyílik.';$('instruction').textContent='Időzár aktív';return}if(opened[day]){update(1);$('feedback').textContent='Korábban feltárva.';return}cover=document.createElement('div');cover.className='cover';stage.append(cover);$('accessible').hidden=false;$('accessible').onclick=()=>update(progress+.08);
+function openDay(day,replay=false){generation++;cleanup();cleanup=()=>{};currentDay=day;view='game';progress=0;lastStep=-1;cover?.remove();cover=null;stage.classList.remove('couponview');stage.innerHTML='<div class="secret" id="secret"></div>';$('feedback').textContent='';$('accessible').hidden=true;$('couponbuttons').hidden=true;$('couponbuttons').replaceChildren();update(0);const typeIndex=order[day-1],type=types[typeIndex];$('serial').textContent='ARCHÍVUM / '+String(day).padStart(2,'0');$('mech').textContent=type[0];$('instruction').textContent=type[1];const secret=$('secret');if(!modal.open)modal.showModal();if(!unlocked(day)&&!demo&&!openedDay(day)){secret.textContent='Ez a rekesz december '+day+'-án nyílik.';$('instruction').textContent='Időzár aktív';return}if(openedDay(day)&&!replay){showCoupon();return}secret.innerHTML='<strong>♡</strong>Élménykupon · Nº '+String(day).padStart(2,'0');try{audioCtx??=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}catch{}cover=document.createElement('div');cover.className='cover';stage.append(cover);$('accessible').hidden=false;$('accessible').onclick=()=>update(progress+.08);
  switch(typeIndex){
    case 0:return mechTwoHand();
    case 1:return mechScratch();
@@ -183,7 +175,7 @@ function sensorShake(){
  draw();
  cleanup=()=>window.removeEventListener('devicemotion',handler);
  const handler=(e)=>{const a=e.accelerationIncludingGravity; if(!a||a.x==null)return; const cur=[a.x,a.y,a.z]; if(!prev){prev=cur; return} const jerk=Math.hypot(cur[0]-prev[0],cur[1]-prev[1],cur[2]-prev[2])*2.6; prev=cur; shake=Math.min(1,jerk/28); draw(); read.textContent='Rázás ereje: '+jerk.toFixed(1); const now=performance.now(); if(jerk>17 && now-last>170){ last=now; pulses++; update(pulses/12); vib(jerk>24?[38,20,28]:35,25); noiseBurst(Math.min(.22,.05+jerk/160),.09); ping(150+jerk*8,.03,'square',.02); } };
- start.onclick=async()=>{start.disabled=true; try{await requestMotion('motion'); window.addEventListener('devicemotion',handler); read.textContent='Rázd a telefont nagyon erősen.';}catch(err){read.textContent=err.message+' – használhatod a kisegítő lépést is.'; start.disabled=false}};
+ start.onclick=async()=>{start.disabled=true; try{await requestMotion('motion'); window.addEventListener('devicemotion',handler); read.textContent='Rázd határozottan, biztonságosan fogva.';}catch(err){read.textContent=err.message+' – használhatod a kisegítő lépést is.'; start.disabled=false}};
 }
 
 function sensorBalance(){
@@ -270,6 +262,7 @@ function sensorClap(){
 
 $('demo').textContent='Próba mód: ki';
 render();
+
 </script>
 </body>
 </html>
